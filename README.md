@@ -1,13 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Trading Agent Frontend
 
-## Getting Started
+A minimalistic single-page website frontend for an AI-powered trading agent that manages cryptocurrency and precious metals portfolios with real-time data and AI-generated insights.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
+### Portfolio Management
+- **Asset Management**: Add, update, and remove cryptocurrency and precious metals holdings
+- **Real-time Data**: Display current prices and portfolio values
+- **AI Recommendations**: Get AI-generated investment recommendations with confidence scores
+- **Risk Analysis**: View risk levels and action recommendations (BUY/HOLD/SELL)
+- **Asset Types**: Support for both cryptocurrencies and precious metals
+
+### News Feed
+- **Real-time News**: Latest news for cryptocurrencies and precious metals
+- **Sentiment Analysis**: Automatic sentiment labeling (positive/negative/neutral)
+- **Smart Filtering**: Filter by asset type, name, and sentiment
+- **Related Assets**: See which assets are mentioned in news articles
+- **Publication Dates**: Track when news was published with relative timestamps
+
+### AI Assistant
+- **Interactive Chat**: Ask investment questions about crypto and precious metals
+- **Market Insights**: Get technical analysis and market insights
+- **Personalized Advice**: Receive investment advice based on your portfolio
+- **Conversation History**: View previous conversations with the AI
+- **Suggested Questions**: Quick-start prompts for common investment queries
+
+## 🎨 Design
+
+- **Minimalistic Black & White Theme**: Clean #000000 and #FFFFFF color scheme
+- **Modern Typography**: Clear hierarchy with Inter font family
+- **Responsive Design**: Mobile-first approach with fluid layouts
+- **Smooth Animations**: Subtle transitions and loading states
+- **Professional Dashboard**: Financial trading interface aesthetic
+- **Accessible UI**: Clear navigation and user-friendly interactions
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+- **HTTP Client**: Axios
+- **Development**: ESLint, PostCSS
+
+## 📦 Installation
+
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+2. **Set up environment variables**:
+   ```bash
+   # Create .env.local file with:
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
 # or
 pnpm dev
 # or
