@@ -1,4 +1,4 @@
-# AI Trading Agent Frontend - Complete Project Documentation
+# Financial Adviser Frontend - Complete Project Documentation
 
 ## 📋 Table of Contents
 1. [Project Overview](#project-overview)
@@ -16,7 +16,7 @@
 
 ## 🎯 Project Overview
 
-**Project Name:** AI Trading Agent Frontend  
+**Project Name:** Financial Adviser Frontend  
 **Version:** 0.1.0  
 **Type:** Single Page Application (SPA)  
 **Purpose:** A minimalistic web interface for managing cryptocurrency and precious metals portfolios with AI-powered insights, real-time news updates, and an interactive AI assistant.
@@ -413,7 +413,7 @@ interface ChatMessage {
 
 #### Welcome Message
 ```
-"Hello! I'm your AI trading assistant. I can help you with:
+"Hello! I'm your AI financial adviser. I can help you with:
 
 • Market analysis and insights
 • Investment recommendations

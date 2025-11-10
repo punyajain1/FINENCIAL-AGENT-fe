@@ -1,6 +1,6 @@
-# AI Trading Agent Frontend
+# Financial Adviser Frontend
 
-A minimalistic single-page website frontend for an AI-powered trading agent that manages cryptocurrency and precious metals portfolios with real-time data and AI-generated insights.
+A minimalistic single-page website frontend for an AI-powered financial adviser that manages cryptocurrency and precious metals portfolios with real-time data and AI-generated insights.
 
 ## 🚀 Features
 

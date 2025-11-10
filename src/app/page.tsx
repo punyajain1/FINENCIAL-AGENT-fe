@@ -46,7 +46,7 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-3">
               <div className="text-2xl">📊</div>
-              <h1 className="text-xl font-bold text-black">AI Trading Agent</h1>
+              <h1 className="text-xl font-bold text-black">Financial Adviser</h1>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
@@ -101,7 +101,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center text-gray-500 text-sm">
             <p className="mb-2">
-              AI Trading Agent - Cryptocurrency & Precious Metals Portfolio Management
+              Financial Adviser - Cryptocurrency & Precious Metals Portfolio Management
             </p>
             <p>
               ⚠️ <strong>Disclaimer:</strong> This platform provides AI-generated investment insights for educational purposes only. 

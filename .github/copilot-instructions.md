@@ -1,6 +1,6 @@
-# AI Trading Agent Frontend
+# Financial Adviser Frontend
 
-This is a Next.js application for an AI-powered trading agent that manages cryptocurrency and precious metals portfolios.
+This is a Next.js application for an AI-powered financial adviser that manages cryptocurrency and precious metals portfolios.
 
 ## Project Structure
 

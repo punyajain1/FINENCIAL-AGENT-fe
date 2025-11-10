@@ -26,7 +26,7 @@ export default function Chat({ loading, setLoading }: ChatProps) {
     const welcomeMessage: ChatMessage = {
       id: 'welcome',
       type: 'assistant',
-      content: "Hello! I'm your AI trading assistant. I can help you with:\n\n• Market analysis and insights\n• Investment recommendations\n• Technical analysis\n• Portfolio optimization\n• Risk assessment\n• Market trends and news interpretation\n\nWhat would you like to know about your investments today?",
+      content: "Hello! I'm your AI financial adviser. I can help you with:\n\n• Market analysis and insights\n• Investment recommendations\n• Technical analysis\n• Portfolio optimization\n• Risk assessment\n• Market trends and news interpretation\n\nWhat would you like to know about your investments today?",
       timestamp: '2025-11-09T00:00:00.000Z', // Static timestamp to prevent hydration issues
     };
     setMessages([welcomeMessage]);
@@ -120,7 +120,7 @@ export default function Chat({ loading, setLoading }: ChatProps) {
   return (
     <section className="bg-white border border-gray-200 rounded-lg p-6 animate-fade-in flex flex-col h-[600px]">
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold text-black">AI Trading Assistant</h2>
+        <h2 className="text-2xl font-bold text-black">AI Financial Assistant</h2>
         <button
           onClick={clearChat}
           className="px-3 py-1 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors text-sm"

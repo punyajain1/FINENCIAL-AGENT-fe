@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AI Trading Agent",
-  description: "AI-powered trading agent for cryptocurrency and precious metals portfolio management",
-  keywords: ["trading", "AI", "cryptocurrency", "precious metals", "portfolio", "investment"],
+  title: "Financial Adviser",
+  description: "AI-powered financial adviser for cryptocurrency and precious metals portfolio management",
+  keywords: ["financial", "adviser", "AI", "cryptocurrency", "precious metals", "portfolio", "investment"],
 };
 
 export default function RootLayout({
