@@ -120,6 +120,7 @@ export default function Portfolio({ loading, setLoading }: PortfolioProps) {
   };
 
   const getAssetRecommendation = async (assetId: string) => {
+    setLoading(prev => ({ ...prev, aiRecommendation: assetId }));
     try {
       const response = await portfolioAPI.analyzeAsset(assetId);
       if (response.success && response.data) {
@@ -175,6 +176,8 @@ export default function Portfolio({ loading, setLoading }: PortfolioProps) {
           [assetId]: mockRecommendation
         }));
       }
+    } finally {
+      setLoading(prev => ({ ...prev, aiRecommendation: null }));
     }
   };
 
@@ -474,13 +477,14 @@ export default function Portfolio({ loading, setLoading }: PortfolioProps) {
                             getAssetRecommendation(asset.id);
                           }
                         }}
-                        className={`px-3 py-1 rounded text-sm transition-colors ${
+                        disabled={loading.aiRecommendation === asset.id}
+                        className={`px-3 py-1 rounded text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
                           selectedAssetForAI === asset.id 
                             ? 'bg-purple-100 text-purple-800 border border-purple-300' 
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                         }`}
                       >
-                        🤖 AI Analysis
+                        {loading.aiRecommendation === asset.id ? '🔄 Analyzing...' : '🤖 AI Analysis'}
                       </button>
                     </div>
 
@@ -564,90 +568,105 @@ export default function Portfolio({ loading, setLoading }: PortfolioProps) {
                       )}
                     </div>
 
-                    {selectedAssetForAI === asset.id && assetRecommendations[asset.id] && (
+                    {selectedAssetForAI === asset.id && (
                       <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="text-lg">🤖</span>
-                          <h4 className="font-semibold text-purple-800">AI Recommendation</h4>
-                          <span className={`px-2 py-1 rounded text-xs font-semibold ${getActionColor(assetRecommendations[asset.id].action)}`}>
-                            {getActionIcon(assetRecommendations[asset.id].action)} {assetRecommendations[asset.id].action}
-                          </span>
-                        </div>
-                        
-                        {/* Key Metrics Grid */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
-                          {assetRecommendations[asset.id].confidence && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Confidence</div>
-                              <div className="font-semibold text-purple-700">{assetRecommendations[asset.id].confidence}%</div>
+                        {loading.aiRecommendation === asset.id ? (
+                          <div className="flex items-center justify-center py-8">
+                            <div className="animate-pulse-custom text-purple-700">
+                              <span className="text-2xl mr-2">🤖</span>
+                              Analyzing asset with AI...
                             </div>
-                          )}
-                          {assetRecommendations[asset.id].priceTarget && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Price Target</div>
-                              <div className="font-semibold text-green-600">${assetRecommendations[asset.id].priceTarget?.toLocaleString()}</div>
-                            </div>
-                          )}
-                          {assetRecommendations[asset.id].riskLevel && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Risk Level</div>
-                              <div className={`font-semibold ${assetRecommendations[asset.id].riskLevel === 'HIGH' ? 'text-red-600' : assetRecommendations[asset.id].riskLevel === 'MEDIUM' ? 'text-yellow-600' : 'text-green-600'}`}>
-                                {assetRecommendations[asset.id].riskLevel}
-                              </div>
-                            </div>
-                          )}
-                          {assetRecommendations[asset.id].priceChange7d && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">7d Change</div>
-                              <div className={`font-semibold ${assetRecommendations[asset.id].priceChange7d! > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                                {assetRecommendations[asset.id].priceChange7d! > 0 ? '+' : ''}{assetRecommendations[asset.id].priceChange7d?.toFixed(2)}%
-                              </div>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Additional Metrics */}
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
-                          {assetRecommendations[asset.id].volatility && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Volatility</div>
-                              <div className="font-semibold text-blue-600">{assetRecommendations[asset.id].volatility?.toFixed(2)}</div>
-                            </div>
-                          )}
-                          {assetRecommendations[asset.id].movingAverage && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Moving Average</div>
-                              <div className="font-semibold text-gray-700">${assetRecommendations[asset.id].movingAverage?.toLocaleString()}</div>
-                            </div>
-                          )}
-                          {assetRecommendations[asset.id].sentimentScore && (
-                            <div className="bg-white p-2 rounded border">
-                              <div className="text-xs text-gray-500 uppercase tracking-wide">Sentiment</div>
-                              <div className={`font-semibold ${assetRecommendations[asset.id].sentimentScore! > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                                {assetRecommendations[asset.id].sentimentLabel || 'Neutral'} ({assetRecommendations[asset.id].sentimentScore?.toFixed(2)})
-                              </div>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Reasoning Section */}
-                        <div className="bg-white p-3 rounded border">
-                          <div className="text-xs text-gray-500 uppercase tracking-wide mb-2">Analysis</div>
-                          <div className="text-sm text-gray-700">
-                            {assetRecommendations[asset.id].reasoning && Array.isArray(assetRecommendations[asset.id].reasoning) ? (
-                              assetRecommendations[asset.id].reasoning.map((reason, index) => (
-                                <p key={index} className="mb-1">• {reason}</p>
-                              ))
-                            ) : (
-                              <p className="mb-1">• Analysis in progress...</p>
-                            )}
                           </div>
-                        </div>
+                        ) : assetRecommendations[asset.id] ? (
+                          <>
+                            <div className="flex items-center gap-2 mb-3">
+                              <span className="text-lg">🤖</span>
+                              <h4 className="font-semibold text-purple-800">AI Recommendation</h4>
+                              <span className={`px-2 py-1 rounded text-xs font-semibold ${getActionColor(assetRecommendations[asset.id].action)}`}>
+                                {getActionIcon(assetRecommendations[asset.id].action)} {assetRecommendations[asset.id].action}
+                              </span>
+                            </div>
+                            
+                            {/* Key Metrics Grid */}
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+                              {assetRecommendations[asset.id].confidence && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Confidence</div>
+                                  <div className="font-semibold text-purple-700">{assetRecommendations[asset.id].confidence}%</div>
+                                </div>
+                              )}
+                              {assetRecommendations[asset.id].priceTarget && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Price Target</div>
+                                  <div className="font-semibold text-green-600">${assetRecommendations[asset.id].priceTarget?.toLocaleString()}</div>
+                                </div>
+                              )}
+                              {assetRecommendations[asset.id].riskLevel && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Risk Level</div>
+                                  <div className={`font-semibold ${assetRecommendations[asset.id].riskLevel === 'HIGH' ? 'text-red-600' : assetRecommendations[asset.id].riskLevel === 'MEDIUM' ? 'text-yellow-600' : 'text-green-600'}`}>
+                                    {assetRecommendations[asset.id].riskLevel}
+                                  </div>
+                                </div>
+                              )}
+                              {assetRecommendations[asset.id].priceChange7d && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">7d Change</div>
+                                  <div className={`font-semibold ${assetRecommendations[asset.id].priceChange7d! > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                    {assetRecommendations[asset.id].priceChange7d! > 0 ? '+' : ''}{assetRecommendations[asset.id].priceChange7d?.toFixed(2)}%
+                                  </div>
+                                </div>
+                              )}
+                            </div>
 
-                        {/* Analysis Date */}
-                        {assetRecommendations[asset.id].analysisDate && (
-                          <div className="mt-2 text-xs text-gray-500">
-                            Analysis Date: {new Date(assetRecommendations[asset.id].analysisDate!).toLocaleString()}
+                            {/* Additional Metrics */}
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
+                              {assetRecommendations[asset.id].volatility && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Volatility</div>
+                                  <div className="font-semibold text-blue-600">{assetRecommendations[asset.id].volatility?.toFixed(2)}</div>
+                                </div>
+                              )}
+                              {assetRecommendations[asset.id].movingAverage && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Moving Average</div>
+                                  <div className="font-semibold text-gray-700">${assetRecommendations[asset.id].movingAverage?.toLocaleString()}</div>
+                                </div>
+                              )}
+                              {assetRecommendations[asset.id].sentimentScore && (
+                                <div className="bg-white p-2 rounded border">
+                                  <div className="text-xs text-gray-500 uppercase tracking-wide">Sentiment</div>
+                                  <div className={`font-semibold ${assetRecommendations[asset.id].sentimentScore! > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                    {assetRecommendations[asset.id].sentimentLabel || 'Neutral'} ({assetRecommendations[asset.id].sentimentScore?.toFixed(2)})
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Reasoning Section */}
+                            <div className="bg-white p-3 rounded border">
+                              <div className="text-xs text-gray-500 uppercase tracking-wide mb-2">Analysis</div>
+                              <div className="text-sm text-gray-700">
+                                {assetRecommendations[asset.id].reasoning && Array.isArray(assetRecommendations[asset.id].reasoning) ? (
+                                  assetRecommendations[asset.id].reasoning.map((reason, index) => (
+                                    <p key={index} className="mb-1">• {reason}</p>
+                                  ))
+                                ) : (
+                                  <p className="mb-1">• Analysis in progress...</p>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Analysis Date */}
+                            {assetRecommendations[asset.id].analysisDate && (
+                              <div className="mt-2 text-xs text-gray-500">
+                                Analysis Date: {new Date(assetRecommendations[asset.id].analysisDate!).toLocaleString()}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <div className="flex items-center justify-center py-8 text-gray-500">
+                            Click "AI Analysis" to get recommendations
                           </div>
                         )}
                       </div>

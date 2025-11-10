@@ -89,10 +89,16 @@ export interface NewsItem {
   url: string;
   imageUrl?: string;
   publishedAt: string;
-  sentiment: 'positive' | 'negative' | 'neutral';
+  sentiment: 'positive' | 'negative' | 'neutral' | {
+    score: number;
+    label: 'positive' | 'negative' | 'neutral';
+    confidence: number;
+  };
   sentimentScore: number;
   category: 'crypto' | 'metals';
   relatedAssets?: string[];
+  assetType?: string;
+  relevanceScore?: number;
 }
 
 export interface NewsSummary {
@@ -143,4 +149,5 @@ export interface LoadingState {
   addingAsset: boolean;
   updatingAsset: boolean;
   removingAsset: boolean;
+  aiRecommendation: string | null; // Asset ID that is currently loading AI recommendation
 }

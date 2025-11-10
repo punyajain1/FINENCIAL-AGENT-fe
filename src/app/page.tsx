@@ -29,6 +29,7 @@ export default function Home() {
     addingAsset: false,
     updatingAsset: false,
     removingAsset: false,
+    aiRecommendation: null,
   });
 
   const navigation = [

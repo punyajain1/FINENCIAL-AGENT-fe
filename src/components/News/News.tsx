@@ -39,7 +39,9 @@ export default function News({ loading, setLoading }: NewsProps) {
     const unsubscribeNews = ws.on('news_update', (message: NewsWebSocketMessage) => {
       console.log('[News Component] Received news update:', message);
       if (message.data?.news) {
-        setAllNewsItems(message.data.news);
+        // Normalize news items before storing
+        const normalizedNews = message.data.news.map(normalizeNewsItem);
+        setAllNewsItems(normalizedNews);
         setLastUpdate(new Date().toLocaleTimeString());
       }
       if (message.data?.connectedClients !== undefined) {
@@ -81,6 +83,21 @@ export default function News({ loading, setLoading }: NewsProps) {
     fetchNews();
   }, []);
 
+  // Helper function to normalize news items with sentiment object to simple format
+  const normalizeNewsItem = (item: NewsItem): NewsItem => {
+    // If sentiment is an object, extract the label and confidence
+    if (typeof item.sentiment === 'object' && item.sentiment !== null) {
+      console.log('[News] Normalizing sentiment from object:', item.sentiment, 'to label:', item.sentiment.label, 'confidence:', item.sentiment.confidence);
+      return {
+        ...item,
+        sentiment: item.sentiment.label,
+        // Use confidence (0-1 range) instead of score (which can be negative)
+        sentimentScore: item.sentiment.confidence,
+      };
+    }
+    return item;
+  };
+
   // Apply filters whenever allNewsItems or filters change
   useEffect(() => {
     applyFilters();
@@ -92,6 +109,7 @@ export default function News({ loading, setLoading }: NewsProps) {
   }, [allNewsItems, filters]);
 
   const applyFilters = () => {
+    // News items are already normalized when fetched, just apply filters
     let filtered = [...allNewsItems];
 
     if (filters.category) {
@@ -99,7 +117,10 @@ export default function News({ loading, setLoading }: NewsProps) {
     }
 
     if (filters.sentiment) {
-      filtered = filtered.filter(item => item.sentiment === filters.sentiment);
+      filtered = filtered.filter(item => {
+        const sentiment = typeof item.sentiment === 'object' ? item.sentiment.label : item.sentiment;
+        return sentiment === filters.sentiment;
+      });
     }
 
     if (filters.assetName) {
@@ -119,7 +140,9 @@ export default function News({ loading, setLoading }: NewsProps) {
     try {
       const response = await newsAPI.getNews();
       if (response.success) {
-        setAllNewsItems(response.data);
+        // Normalize news items before storing
+        const normalizedNews = response.data.map(normalizeNewsItem);
+        setAllNewsItems(normalizedNews);
         setLastUpdate(new Date().toLocaleTimeString());
       }
     } catch (error) {
@@ -188,8 +211,9 @@ export default function News({ loading, setLoading }: NewsProps) {
     }
   };
 
-  const getSentimentColor = (sentiment: string) => {
-    switch (sentiment) {
+  const getSentimentColor = (sentiment: string | { label: string }) => {
+    const sentimentLabel = typeof sentiment === 'object' ? sentiment.label : sentiment;
+    switch (sentimentLabel) {
       case 'positive': return 'text-green-600 bg-green-50';
       case 'negative': return 'text-red-600 bg-red-50';
       case 'neutral': return 'text-gray-600 bg-gray-50';
@@ -197,13 +221,18 @@ export default function News({ loading, setLoading }: NewsProps) {
     }
   };
 
-  const getSentimentIcon = (sentiment: string) => {
-    switch (sentiment) {
+  const getSentimentIcon = (sentiment: string | { label: string }) => {
+    const sentimentLabel = typeof sentiment === 'object' ? sentiment.label : sentiment;
+    switch (sentimentLabel) {
       case 'positive': return '📈';
       case 'negative': return '📉';
       case 'neutral': return '📊';
       default: return '📰';
     }
+  };
+
+  const getSentimentLabel = (sentiment: string | { label: string }): string => {
+    return typeof sentiment === 'object' ? sentiment.label : sentiment;
   };
 
   const formatDate = (dateString: string) => {
@@ -387,8 +416,8 @@ export default function News({ loading, setLoading }: NewsProps) {
                     </span>
                     <div className={`px-2 py-1 rounded flex items-center gap-1 text-xs ${getSentimentColor(item.sentiment || 'neutral')}`}>
                       <span>{getSentimentIcon(item.sentiment || 'neutral')}</span>
-                      {item.sentiment && typeof item.sentiment === 'string' ? item.sentiment.toUpperCase() : 'NEUTRAL'}
-                      <span className="font-mono">({(item.sentimentScore || 0).toFixed(2)})</span>
+                      {getSentimentLabel(item.sentiment || 'neutral').toUpperCase()}
+                      <span className="font-mono">({((item.sentimentScore || 0) * 100).toFixed(0)}%)</span>
                     </div>
                   </div>
                   <time className="text-gray-500 text-sm">
